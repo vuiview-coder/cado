@@ -5,6 +5,7 @@ import { parseDxf, DxfError, filterLayers } from '../src/dxf/parser';
 import { dwgToDxf } from '../src/dwg/dwgToDxf';
 import { snapPoint } from '../src/dxf/pick';
 import { fmtAngle, fmtNum } from '../src/utils/units';
+import { compareVersions } from '../src/utils/version';
 
 let failed = 0;
 function check(name: string, actual: number, expected: number, tol = 1e-3) {
@@ -167,7 +168,13 @@ const onlyHoles = filterLayers(plate, new Set(['VIEN', 'DIM', 'TAM', '0']));
 check('Ẩn viền → khung bao chỉ còn các lỗ (X)', onlyHoles.bbox!.maxX - onlyHoles.bbox!.minX, 260);
 check('Ẩn layer DIM → mất kích thước ghi', onlyHoles.dimensions.length, 0);
 
-// ---- 6. File lỗi ------------------------------------------------------------
+// ---- 6. So sánh phiên bản (kiểm tra cập nhật) ---------------------------
+truthy('v1.0.1 mới hơn 1.0.0', compareVersions('v1.0.1', '1.0.0') > 0);
+truthy('1.0.10 mới hơn 1.0.9', compareVersions('1.0.10', '1.0.9') > 0);
+truthy('1.0.0 bằng v1.0.0', compareVersions('1.0.0', 'v1.0.0') === 0);
+truthy('0.9.9 cũ hơn 1.0.0', compareVersions('0.9.9', '1.0.0') < 0);
+
+// ---- 7. File lỗi ------------------------------------------------------------
 let threw = false;
 try { parseDxf('xin chao'); } catch (e) { threw = e instanceof DxfError; }
 truthy('File không phải DXF báo lỗi rõ ràng', threw);
