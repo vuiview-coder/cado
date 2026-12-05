@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+.test-build/
+dist/
+ios/
+android/
+*.log
+*.jks
+*.keystore
+credentials.json
