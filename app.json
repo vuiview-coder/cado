@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "CADo",
+    "slug": "cado",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#14171C",
+    "ios": {
+      "bundleIdentifier": "com.cadoapp.measure",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.cadoapp.measure",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1D232C"
+      },
+      "versionCode": 1
+    },
+    "plugins": [
+      "expo-document-picker",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 140,
+          "resizeMode": "contain",
+          "backgroundColor": "#14171C"
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png",
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
