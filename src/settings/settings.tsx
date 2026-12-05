@@ -28,6 +28,9 @@ export interface Settings {
   showDims: boolean;
   // File
   keepRecent: boolean;
+  // Cập nhật
+  autoCheckUpdate: boolean; // tự kiểm tra bản mới trên GitHub khi mở app
+  skippedVersion: string; // bản người dùng chọn "Bỏ qua"
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -46,6 +49,8 @@ export const DEFAULT_SETTINGS: Settings = {
   showText: true,
   showDims: true,
   keepRecent: true,
+  autoCheckUpdate: true,
+  skippedVersion: '',
 };
 
 export const SNAP_RADIUS_PX = { small: 12, medium: 22, large: 36 } as const;
