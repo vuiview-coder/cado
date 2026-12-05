@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Modal } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -13,6 +13,7 @@ import ViewerScreen from './src/screens/ViewerScreen';
 import { addRecent, listRecent, readRecent, RecentItem, removeRecent } from './src/settings/recent';
 import { SettingsProvider, useSettings } from './src/settings/settings';
 import { LoadStage, pickCadFile, STAGE_LABEL } from './src/utils/openFile';
+import { checkForUpdate, promptUpdate } from './src/utils/update';
 
 interface Opened {
   drawing: Drawing;
@@ -22,7 +23,27 @@ interface Opened {
 }
 
 function Main() {
-  const { settings } = useSettings();
+  const { settings, update } = useSettings();
+  const settingsRef = useRef(settings);
+  settingsRef.current = settings;
+
+  // Kiểm tra bản mới một lần sau khi mở app (đợi vài giây để cài đặt đã lưu được nạp xong)
+  useEffect(() => {
+    const t = setTimeout(async () => {
+      const s = settingsRef.current;
+      if (!s.autoCheckUpdate) return;
+      try {
+        const u = await checkForUpdate();
+        if (u && u.version !== settingsRef.current.skippedVersion) {
+          promptUpdate(u, (v) => update({ skippedVersion: v }));
+        }
+      } catch {
+        // không có mạng: bỏ qua, lần sau kiểm tra lại
+      }
+    }, 3000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [opened, setOpened] = useState<Opened | null>(null);
   const [loading, setLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
